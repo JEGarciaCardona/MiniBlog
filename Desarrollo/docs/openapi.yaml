@@ -4,6 +4,8 @@ info:
   version: 1.0.0
   description: API REST para autores, publicaciones y comentarios.
 servers:
+  - url: https://miniblog-production-9e757d6a.up.railway.app
+    description: Producción en Railway
   - url: http://localhost:3000
     description: Desarrollo local
 paths:
