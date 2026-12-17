@@ -43,3 +43,9 @@ La documentación de los endpoints está disponible en:
 - `/comments`: creación y consulta de comentarios.
 
 El proyecto utiliza PostgreSQL para guardar la información.
+
+## Enlaces
+
+API: https://miniblog-production-9e757d6a.up.railway.app
+
+Documentación: https://miniblog-production-9e757d6a.up.railway.app/api-docs/
