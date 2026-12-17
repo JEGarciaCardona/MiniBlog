@@ -1,0 +1,155 @@
+openapi: 3.0.3
+info:
+  title: MiniBlog API
+  version: 1.0.0
+  description: API REST para autores, publicaciones y comentarios.
+servers:
+  - url: http://localhost:3000
+    description: Desarrollo local
+paths:
+  /health:
+    get:
+      summary: Verifica el estado de la API
+      responses:
+        '200':
+          description: API disponible
+  /authors:
+    get:
+      summary: Lista autores
+      responses:
+        '200':
+          description: Lista de autores
+    post:
+      summary: Crea un autor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthorInput'
+      responses:
+        '201': { description: Autor creado }
+        '400': { description: Datos inválidos o email duplicado }
+  /authors/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      summary: Obtiene un autor
+      responses:
+        '200': { description: Autor encontrado }
+        '404': { description: Autor no encontrado }
+    put:
+      summary: Actualiza un autor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthorInput'
+      responses:
+        '200': { description: Autor actualizado }
+        '400': { description: Datos inválidos }
+        '404': { description: Autor no encontrado }
+    delete:
+      summary: Elimina un autor
+      responses:
+        '204': { description: Autor eliminado }
+        '404': { description: Autor no encontrado }
+  /posts:
+    get:
+      summary: Lista publicaciones con datos del autor
+      responses:
+        '200': { description: Lista de publicaciones }
+    post:
+      summary: Crea una publicación
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostInput'
+      responses:
+        '201': { description: Publicación creada }
+        '400': { description: Datos inválidos }
+  /posts/author/{authorId}:
+    get:
+      summary: Lista publicaciones de un autor con datos del autor
+      parameters:
+        - name: authorId
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        '200': { description: Publicaciones del autor }
+        '400': { description: ID inválido }
+  /posts/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      summary: Obtiene una publicación
+      responses:
+        '200': { description: Publicación encontrada }
+        '404': { description: Publicación no encontrada }
+    put:
+      summary: Actualiza una publicación
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PostInput'
+      responses:
+        '200': { description: Publicación actualizada }
+        '400': { description: Datos inválidos }
+        '404': { description: Publicación no encontrada }
+    delete:
+      summary: Elimina una publicación
+      responses:
+        '204': { description: Publicación eliminada }
+        '404': { description: Publicación no encontrada }
+  /comments:
+    get:
+      summary: Lista comentarios
+      responses:
+        '200': { description: Lista de comentarios }
+    post:
+      summary: Crea un comentario (funcionalidad extra)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CommentInput'
+      responses:
+        '201': { description: Comentario creado }
+        '400': { description: Datos inválidos }
+components:
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      schema: { type: integer, minimum: 1 }
+  schemas:
+    AuthorInput:
+      type: object
+      required: [name, email]
+      properties:
+        name: { type: string, example: Ana Pérez }
+        email: { type: string, format: email, example: ana@example.com }
+        bio: { type: string, nullable: true }
+    PostInput:
+      type: object
+      required: [author_id, title, content]
+      properties:
+        author_id: { type: integer, example: 1 }
+        title: { type: string, example: Mi primera publicación }
+        content: { type: string, example: Contenido de ejemplo }
+        published: { type: boolean, default: false }
+    CommentInput:
+      type: object
+      required: [post_id, author_id, content]
+      properties:
+        post_id: { type: integer, example: 1 }
+        author_id: { type: integer, example: 2 }
+        content: { type: string, example: Excelente publicación }
